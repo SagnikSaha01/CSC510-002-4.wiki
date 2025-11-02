@@ -1,0 +1,165 @@
+# Restaurant Swipe App — Project Management Plan
+
+## 1. Project Overview
+
+**Goal:**  
+Develop an app where users can swipe left or right on nearby restaurants to discover new dining options. When users accept a restaurant, they can browse its menu and order dishes for delivery.  
+
+**Core Features:**  
+- Swipe-based restaurant discovery interface  
+- Personalized restaurant recommendations based on user history  
+- Restaurant detail pages (menu, reviews, and basic info)  
+- Google Sign-In authentication for user accounts  
+- Ordering and checkout flow for selected restaurants  
+
+---
+
+## 2. Project Scope
+
+| **Component** | **Description** |
+|----------------|----------------|
+| **Frontend** | Interactive swiping interface, restaurant browsing, and ordering experience |
+| **Backend** | Stores user, restaurant, and dish data; handles recommendations and orders |
+| **Recommendation Engine** | Adapts to user preferences based on swipe history and past orders |
+| **Integration** | Uses Google Authentication for sign-in and possibly mock delivery integration |
+
+---
+
+## 3. System Architecture Overview
+
+> **Note:** The specific technologies are to be finalized. The section below defines the general system requirements so the exact implementation stack can be substituted easily.
+
+**Frontend:**  
+- Needs to support mobile-friendly UI with swipe gestures  
+- Communicates with backend through a REST API or GraphQL  
+- Should include a secure authentication flow (Google Sign-In)  
+- Stores minimal local user data (session, preferences cache)
+
+**Backend:**  
+- Provides API endpoints for user, restaurant, and order data  
+- Handles Google OAuth2 authentication verification  
+- Maintains a data model for users, restaurants, and dishes  
+- Includes a recommendation service that adapts to swipe behavior  
+
+**Database:**  
+- Must support flexible data structures for restaurants and menus  
+- Should allow quick reads/writes and efficient query filtering by tags and preferences  
+
+**Hosting / Deployment:**  
+- Must support quick deployment for demo (cloud-based or local container setup)  
+- Should allow easy updates and integration with frontend  
+
+---
+
+## 4. Data Model Design
+
+### **User**
+| Field | Type | Description |
+|-------|------|-------------|
+| user_id | UUID | Unique identifier |
+| name | String | Pulled from Google profile |
+| email | String | From Google Auth |
+| preferences | JSON | Cuisine, price, and tag preferences from swipes |
+| liked_restaurants | [restaurant_id] | Restaurants the user swiped right on |
+| orders | [Order] | Linked order history |
+
+### **Restaurant**
+| Field | Type | Description |
+|--------|------|-------------|
+| restaurant_id | UUID | Unique identifier |
+| name | String | Restaurant name |
+| banner_image | URL | Restaurant image |
+| bio | String | Short description |
+| address | String | Restaurant location |
+| distance | Number | Distance from user |
+| cuisine_tags | [String] | e.g. “Italian”, “Asian”, “Fast Food” |
+| price_level | Number | 1–5 |
+| dishes | [Dish] | Menu items |
+
+### **Dish**
+| Field | Type | Description |
+|--------|------|-------------|
+| dish_id | UUID | Unique identifier |
+| name | String | Dish name |
+| price | Float | Dish price |
+| description | String | Description of the dish |
+| image | URL | Dish image URL |
+
+---
+
+## 5. Development Phases & Timeline (1 Week Plan)
+
+| **Phase** | **Duration** | **Key Deliverables** |
+|------------|---------------|----------------------|
+| **Day 1: Planning & Design** | 1 day | Finalize requirements, mockups, data models, and API routes |
+| **Day 2–3: Backend Setup** | 2 days | Implement user/restaurant APIs, Google Auth integration, and mock data |
+| **Day 3–5: Frontend Development** | 3 days | Build swiping UI, restaurant cards, and API connection |
+| **Day 6: Recommendation Logic** | 1 day | Implement basic preference-based filtering algorithm |
+| **Day 7: Testing & Polishing** | 1 day | Integration testing, bug fixes, and demo preparation |
+
+---
+
+## 6. Team Roles (4 Developers)
+
+| **Role** | **Responsibilities** |
+|-----------|----------------------|
+| **Developer 1 (Team Lead)** | Oversee project timeline, manage API integration, and coordinate tasks |
+| **Developer 2 (Frontend Lead)** | Implement swiping UI, Google Sign-In, and restaurant details page |
+| **Developer 3 (Backend Lead)** | Build database schema, authentication flow, and REST endpoints |
+| **Developer 4 (Recommendation & QA)** | Implement preference logic, test features, and ensure data flow integrity |
+
+---
+
+## 7. Risks and Mitigation
+
+| **Risk** | **Impact** | **Mitigation Strategy** |
+|-----------|------------|--------------------------|
+| Short timeframe | Limited feature completion | Focus on core MVP (swiping + basic recommendations) |
+| Authentication issues | Users unable to log in | Use proven Google Auth SDKs and test early |
+| API/DB integration delays | Broken data flow | Use mock data during early frontend dev |
+| Recommendation inaccuracies | Poor user experience | Implement simple rule-based filtering first |
+| UI responsiveness issues | Lower engagement | Prioritize mobile-friendly design and minimal animations |
+
+---
+
+## 8. Tools and Workflow
+
+| **Category** | **Tools / Options** |
+|---------------|--------------------|
+| **Version Control** | GitHub |
+| **Task Management** | Trello / Notion |
+| **Design** | Figma |
+| **API Testing** | Postman |
+| **Deployment** | Local Docker / Cloud Service (Firebase, AWS, or Render) |
+| **Communication** | Slack / Discord |
+
+---
+
+## 9. Success Metrics
+
+- Working MVP demonstrating:  
+  - Swipe-based restaurant browsing  
+  - Working Google Sign-In  
+  - Basic preference-based recommendations  
+  - Functional order flow (mock delivery acceptable)
+- Minimal critical bugs during testing  
+- Usable demo for stakeholders within 1 week  
+
+---
+
+## 10. Future Enhancements
+
+- Improved ML-based recommendation system  
+- Social features (friends, shared restaurant lists)  
+- Push notifications for new restaurants or deals  
+- Restaurant admin dashboard for menu management  
+- Integration with real delivery APIs  
+
+---
+
+## 11. Deliverables Summary
+
+- Functional prototype demonstrating end-to-end flow  
+- Documented API routes and data models  
+- Project report summarizing architecture and recommendations  
+- Presentation/demo to showcase MVP  
