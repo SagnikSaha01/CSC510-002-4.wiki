@@ -1,4 +1,4 @@
-## 12. Task Breakdown per Developer
+Task Breakdown per Developer
 
 | **Day** | **Developer 1 (Team Lead)** | **Developer 2 (Frontend Lead)** | **Developer 3 (Backend Lead)** | **Developer 4 (Recommendation & QA)** |
 |----------|-----------------------------|----------------------------------|---------------------------------|----------------------------------------|
