@@ -13,4 +13,4 @@ SUPABASE_KEY=sb_publishable_spawqJpYwnOS48MJVyvYpQ_QOgEHQgf
 
 3)run: pip install -r requirements.txt
 
-4)run: flask run <-- this starts backend
+4)run: python run.py <-- this starts backend
