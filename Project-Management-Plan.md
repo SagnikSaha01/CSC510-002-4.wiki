@@ -48,7 +48,7 @@ Develop an app where users can swipe left or right on nearby restaurants to disc
 **Hosting / Deployment:**  
 - Must support quick deployment for demo (cloud-based or local container setup)  
 - Should allow easy updates and integration with frontend  
-````markdown
+
 ## 4. Data Model Design
 
 ### User (auth.users)
@@ -368,9 +368,6 @@ Empty (No Content)
 * 400 — Missing user_id parameter
 * 404 — Item not found in cart
 * 500 — Server error
-
-```
-```
 
 ## 5. Development Phases & Timeline (1 Week Plan)
 
