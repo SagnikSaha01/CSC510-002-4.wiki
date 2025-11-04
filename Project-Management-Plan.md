@@ -361,7 +361,7 @@ Status Codes:
 404 — Item not found in cart
 
 500 — Server error
-
+---
 
 ## 5. Development Phases & Timeline (1 Week Plan)
 
