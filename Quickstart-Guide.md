@@ -32,7 +32,7 @@ You'll now see a grid of recommended meals.
 
 You can:
 
-- **Browse** — Scroll through to explore options.
+- **Browse** — Swipe through to explore options.
 - **Filter** — Use price, distance, or rating filters to narrow choices.
 - **Select** — Tap a dish to view details, including the restaurant it comes from.
 
