@@ -15,3 +15,7 @@ SUPABASE_KEY=sb_publishable_spawqJpYwnOS48MJVyvYpQ_QOgEHQgf
 4)run: pip install -r requirements.txt
 
 5)run: python run.py <-- this starts backend
+
+Tests:
+
+type: pytest
