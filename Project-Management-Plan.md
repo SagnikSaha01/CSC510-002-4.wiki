@@ -50,12 +50,7 @@ Develop an app where users can swipe left or right on nearby restaurants to disc
 - Should allow easy updates and integration with frontend  
 
 ---
-
-<html>
-<body>
-<!--StartFragment--><h2 data-start="105" data-end="128">4. Data Model Design</h2>
-<h3 data-start="130" data-end="142"><strong data-start="134" data-end="142">User</strong></h3>
-<div class="_tableContainer_1rjym_1"><div tabindex="-1" class="group _tableWrapper_1rjym_13 flex w-fit flex-col-reverse">
+##4. Data Model Design
 Field | Type | Description
 -- | -- | --
 user_id | UUID | Primary key (from auth.users.id)
@@ -65,23 +60,45 @@ preferences | JSON | Cuisine, price, and tag preferences from swipes
 liked_restaurants | [UUID] | Array of restaurant_id values the user liked
 orders | [UUID] | References order history (future extension)
 
-</div></div>
-<hr data-start="1862" data-end="1865">
-<h3 data-start="1867" data-end="1888"><strong data-start="1871" data-end="1888">Relationships</strong></h3>
-<ul data-start="1889" data-end="2130">
-<li data-start="1889" data-end="1936">
-<p data-start="1891" data-end="1936"><strong data-start="1891" data-end="1911">User → Cart_Item</strong>: One-to-many (<code data-start="1926" data-end="1935">user_id</code>)</p>
-</li>
-<li data-start="1937" data-end="1996">
-<p data-start="1939" data-end="1996"><strong data-start="1939" data-end="1965">Restaurant → Menu_Item</strong>: One-to-many (<code data-start="1980" data-end="1995">restaurant_id</code>)</p>
-</li>
-<li data-start="1997" data-end="2054">
-<p data-start="1999" data-end="2054"><strong data-start="1999" data-end="2024">Menu_Item → Cart_Item</strong>: One-to-many (<code data-start="2039" data-end="2053">menu_item_id</code>)</p>
-</li>
-<li data-start="2055" data-end="2130">
-<p data-start="2057" data-end="2130"><strong data-start="2057" data-end="2086">User → Restaurant (likes)</strong>: Many-to-many via <code data-start="2105" data-end="2124">liked_restaurants</code> array</p></li></ul><!--EndFragment-->
-</body>
-</html>
+Field | Type | Description
+-- | -- | --
+restaurant_id | UUID | Primary key
+name | String | Restaurant name
+address | String | Restaurant location
+banner_image_url | URL | Restaurant banner image
+bio | String | Short description of the restaurant
+created_at | Timestamp | Creation date
+cuisine_tags | [String] | e.g., “Italian”, “Asian”, “Fast Food”
+price_level | Integer | 1–5 scale for pricing
+dishes | [UUID] | References dishes in menu_items
+
+Field | Type | Description
+-- | -- | --
+id | UUID | Primary key
+restaurant_id | UUID | Foreign key → restaurants.restaurant_id
+name | String | Name of the dish
+description | String | Description of the dish
+category | String | e.g., “Appetizer”, “Main”, “Dessert”
+price | Numeric | Dish price
+image_url | URL | Image of the dish
+created_at | Timestamp | Creation date
+
+Field | Type | Description
+-- | -- | --
+id | UUID | Primary key
+user_id | UUID | Foreign key → auth.users.id
+menu_item_id | UUID | Foreign key → menu_items.id
+quantity | Integer | Quantity of the menu item in cart
+
+Relationships
+
+User → Cart_Item: One-to-many (user_id)
+
+Restaurant → Menu_Item: One-to-many (restaurant_id)
+
+Menu_Item → Cart_Item: One-to-many (menu_item_id)
+
+User → Restaurant (likes): Many-to-many via liked_restaurants array
 
 ## 5. Development Phases & Timeline (1 Week Plan)
 
