@@ -14,6 +14,16 @@ The `--legacy-peer-deps` flag is used to bypass potential peer dependency confli
 ```bash
 npm install --legacy-peer-deps
 ```
+### Create Environment File
+
+Create a file named .env.local in the Fackend directory.
+
+Add the following:
+
+```bash
+NEXT_PUBLIC_SUPABASE_URL= [Insert URL here]
+NEXT_PUBLIC_SUPABASE_ANON_KEY= [Insert Key here]
+```
 ### Run the Development Server
 
 This starts the frontend application in development mode, usually on http://localhost:3000.
