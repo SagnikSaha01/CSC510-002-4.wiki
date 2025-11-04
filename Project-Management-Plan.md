@@ -50,7 +50,8 @@ Develop an app where users can swipe left or right on nearby restaurants to disc
 - Should allow easy updates and integration with frontend  
 
 ---
-##4. Data Model Design
+## 4. Data Model Design
+**User**  
 Field | Type | Description
 -- | -- | --
 user_id | UUID | Primary key (from auth.users.id)
@@ -60,6 +61,7 @@ preferences | JSON | Cuisine, price, and tag preferences from swipes
 liked_restaurants | [UUID] | Array of restaurant_id values the user liked
 orders | [UUID] | References order history (future extension)
 
+**Restaurant**  
 Field | Type | Description
 -- | -- | --
 restaurant_id | UUID | Primary key
@@ -72,6 +74,7 @@ cuisine_tags | [String] | e.g., “Italian”, “Asian”, “Fast Food”
 price_level | Integer | 1–5 scale for pricing
 dishes | [UUID] | References dishes in menu_items
 
+**Menu_Item**  
 Field | Type | Description
 -- | -- | --
 id | UUID | Primary key
@@ -83,6 +86,7 @@ price | Numeric | Dish price
 image_url | URL | Image of the dish
 created_at | Timestamp | Creation date
 
+**Cart_Item**  
 Field | Type | Description
 -- | -- | --
 id | UUID | Primary key
