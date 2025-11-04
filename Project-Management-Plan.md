@@ -277,7 +277,7 @@ Get AI-powered restaurant or dish recommendations based on a user’s mood.
 
 ---
 
-## 🛒 Cart Endpoints
+## Cart Endpoints
 
 ---
 
