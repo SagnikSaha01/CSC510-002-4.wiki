@@ -31,8 +31,9 @@ Create a file named .env in the Backend directory.
 Add the following:
 
 ```bash
-SUPABASE_URL=https://xoworgfijegojldelcjv.supabase.co
-SUPABASE_KEY=sb_publishable_spawqJpYwnOS48MJVyvYpQ_QOgEHQgf
+SUPABASE_URL= [Insert URL here]
+SUPABASE_KEY= [Insert Key here]
+OPENAI_API_KEY= [Insert Key here]
 ```
 ### Create Virtual Environment (One-Time Setup)
 
