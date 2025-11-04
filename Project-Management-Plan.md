@@ -57,12 +57,14 @@ Develop an app where users can swipe left or right on nearby restaurants to disc
 
 | Field | Type | Description |
 |-------|------|-------------|
-| id | UUID | Primary key (Supabase Auth managed) |
-| email | String | User's email address |
-| display_name | String | User's display name (from Google Auth) |
-| provider | String | Authentication provider (e.g., "Google") |
-| created_at | Timestamptz | Account creation timestamp |
-| last_sign_in_at | Timestamptz | Last sign-in timestamp |
+| UID | UUID | Primary key (Supabase Auth managed) |
+| Display name | String | User's display name (from authentication provider) |
+| Email | String | User's email address |
+| Phone | String | User's phone number (optional) |
+| Providers | String | Authentication provider (e.g., "Google", "Email") |
+| Provider type | String | Type of provider (e.g., "Social", "Email") |
+| Created at | Timestamptz | Account creation timestamp |
+| Last sign in at | Timestamptz | Last sign-in timestamp |
 
 ### Restaurant
 
