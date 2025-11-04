@@ -48,6 +48,7 @@ Develop an app where users can swipe left or right on nearby restaurants to disc
 **Hosting / Deployment:**  
 - Must support quick deployment for demo (cloud-based or local container setup)  
 - Should allow easy updates and integration with frontend  
+````markdown
 ## 4. Data Model Design
 
 ### User (auth.users)
@@ -113,7 +114,7 @@ Develop an app where users can swipe left or right on nearby restaurants to disc
 
 Get all restaurants from the database.
 
-**Query Parameters:**
+**Query Parameters:**  
 *None*
 
 **Response:**
@@ -127,25 +128,26 @@ Get all restaurants from the database.
     "created_at": "timestamp"
   }
 ]
-Status Codes:
+````
 
-200 — Success
+**Status Codes:**
 
-404 — No restaurants found
+* 200 — Success
+* 404 — No restaurants found
+* 500 — Server error
 
-500 — Server error
+---
 
-GET /api/restaurant/:restaurant_id
+### **GET `/api/restaurant/:restaurant_id`**
+
 Get a single restaurant with its menu items.
 
-Path Parameters:
-
+**Path Parameters:**
 restaurant_id (UUID, required) — The restaurant's unique identifier
 
-Response:
+**Response:**
 
-json
-Copy code
+```json
 {
   "id": "uuid",
   "name": "string",
@@ -165,21 +167,23 @@ Copy code
     }
   ]
 }
-Status Codes:
+```
 
-200 — Success
+**Status Codes:**
 
-404 — Restaurant not found
+* 200 — Success
+* 404 — Restaurant not found
+* 500 — Server error
 
-500 — Server error
+---
 
-POST /api/restaurants
+### **POST `/api/restaurants`**
+
 Create a new restaurant with optional menu items.
 
-Request Body:
+**Request Body:**
 
-json
-Copy code
+```json
 {
   "name": "string (required)",
   "address": "string",
@@ -194,10 +198,11 @@ Copy code
     }
   ]
 }
-Response:
+```
 
-json
-Copy code
+**Response:**
+
+```json
 {
   "id": "uuid",
   "name": "string",
@@ -206,35 +211,39 @@ Copy code
   "created_at": "timestamp",
   "menu_items": [...]
 }
-Status Codes:
+```
 
-201 — Created
+**Status Codes:**
 
-400 — Bad Request (missing required fields)
+* 201 — Created
+* 400 — Bad Request (missing required fields)
+* 500 — Server error
 
-500 — Server error
-
-Notes:
-
+**Notes:**
 Includes automatic rollback logic if menu items fail to save after restaurant creation.
-
 The created_at timestamp is automatically set by Supabase.
 
-AI Service Endpoints
-POST /api/recommendations
+---
+
+### AI Service Endpoints
+
+---
+
+### **POST `/api/recommendations`**
+
 Get AI-powered restaurant or dish recommendations based on a user's mood.
 
-Request Body:
+**Request Body:**
 
-json
-Copy code
+```json
 {
   "mood": "string (required)"
 }
-Response:
+```
 
-json
-Copy code
+**Response:**
+
+```json
 {
   "recommendations": [
     {
@@ -249,74 +258,74 @@ Copy code
     }
   ]
 }
-Status Codes:
+```
 
-200 — Success
+**Status Codes:**
 
-400 — Bad Request (missing mood)
+* 200 — Success
+* 400 — Bad Request (missing mood)
+* 404 — No restaurants available
+* 500 — Server error
 
-404 — No restaurants available
-
-500 — Server error
-
-Notes:
-
+**Notes:**
 Uses OpenAI GPT-4o-mini model to analyze mood.
-
 Returns 8–10 personalized dish recommendations.
-
 AI considers comfort foods, healthy options, and adventurous choices.
-
 Temperature: 0.7, Max tokens: 2000
 
-Cart Endpoints
-POST /api/cart
+---
+
+### Cart Endpoints
+
+---
+
+### **POST `/api/cart`**
+
 Add an item to the cart or update quantity if it already exists (upsert operation).
 
-Request Body:
+**Request Body:**
 
-json
-Copy code
+```json
 {
   "user_id": "uuid (required)",
   "menu_item_id": "uuid (required)",
   "quantity": number (default: 1)
 }
-Response:
+```
 
-json
-Copy code
+**Response:**
+
+```json
 {
   "id": "uuid",
   "user_id": "uuid",
   "menu_item_id": "uuid",
   "quantity": number
 }
-Status Codes:
+```
 
-201 — Created or Updated
+**Status Codes:**
 
-400 — Bad Request (missing required fields)
+* 201 — Created or Updated
+* 400 — Bad Request (missing required fields)
+* 500 — Server error
 
-500 — Server error
-
-Notes:
-
+**Notes:**
 If quantity < 1, the item is automatically removed from the cart.
-
 Uses upsert with conflict resolution on (user_id, menu_item_id).
 
-GET /api/cart
+---
+
+### **GET `/api/cart`**
+
 Get all items in a user's cart with detailed menu item information.
 
-Query Parameters:
-
+**Query Parameters:**
 user_id (UUID, required) — The user's unique identifier
 
-Response:
+**Response:**
 
-json
-Copy code
+```json
 [
   {
     "id": "uuid",
@@ -330,38 +339,38 @@ Copy code
     }
   }
 ]
-Status Codes:
+```
 
-200 — Success
+**Status Codes:**
 
-400 — Missing user_id parameter
+* 200 — Success
+* 400 — Missing user_id parameter
+* 500 — Server error
 
-500 — Server error
+---
 
-DELETE /api/cart/items/:menu_item_id
+### **DELETE `/api/cart/items/:menu_item_id`**
+
 Remove a specific item from a user's cart.
 
-Path Parameters:
-
+**Path Parameters:**
 menu_item_id (UUID, required) — The menu item to remove
 
-Query Parameters:
-
+**Query Parameters:**
 user_id (UUID, required) — The user's unique identifier
 
-Response:
+**Response:**
 Empty (No Content)
 
-Status Codes:
+**Status Codes:**
 
-204 — Success (No Content)
+* 204 — Success (No Content)
+* 400 — Missing user_id parameter
+* 404 — Item not found in cart
+* 500 — Server error
 
-400 — Missing user_id parameter
-
-404 — Item not found in cart
-
-500 — Server error
----
+```
+```
 
 ## 5. Development Phases & Timeline (1 Week Plan)
 
