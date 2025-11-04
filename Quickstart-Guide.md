@@ -1,33 +1,51 @@
-Quick Start Guide: Vibe Eats
+# Quick Start Guide: Vibe Eats
 
-Welcome to Vibe Eats! Our app helps you find the perfect food to match your mood. Here's how to get started in just a few steps.
+Welcome to **Vibe Eats!** Our app helps you find the perfect food to match your mood. Here's how to get started in just a few steps.
 
-1. Tell Us How You Feel
+---
 
-On the main screen, you'll see a prompt asking, "What's your vibe today?"
+## 1. Tell Us How You Feel
 
-Type in whatever you're feeling (e.g., "stressed," "happy and energetic," "tired and need comfort," or "feeling adventurous").
+On the main screen, you'll see a prompt asking:
 
-2. Get Your Recommendations
+> **"What's your vibe today?"**
 
-Hit the "Get My Vibe" button. Our AI will instantly analyze your mood and search our local restaurants to find a list of dishes that are the perfect match for how you feel.
+Type in whatever you're feeling (for example):
+- *stressed*
+- *happy and energetic*
+- *tired and need comfort*
+- *feeling adventurous*
 
-3. Filter and Choose Your Meal
+---
 
-You'll see a grid of recommended meals. You can:
+## 2. Get Your Recommendations
 
-Browse: Scroll through the list to see what looks good.
+Tap **Get My Vibe**.
 
-Filter: Use the filter options (like price, distance, or rating) to narrow down your choices.
+Our AI will instantly analyze your mood and match it to local restaurants to find dishes that fit your current vibe.
 
-Select: Click on any meal to see more details, including the restaurant it's from.
+---
 
-4. Add to Cart and Enjoy! (Coming Soon)
+## 3. Filter and Choose Your Meal
 
-Once you've found the perfect meal, you'll be able to:
+You'll now see a grid of recommended meals.
 
-Add the item to your cart.
+You can:
 
-Check out securely.
+- **Browse** — Scroll through to explore options.
+- **Filter** — Use price, distance, or rating filters to narrow choices.
+- **Select** — Tap a dish to view details, including the restaurant it comes from.
 
-Get your food delivered right to your door.
+---
+
+## 4. Add to Cart and Enjoy! *(Coming Soon)*
+
+Once you've found your perfect match, you'll be able to:
+
+- Add the meal to your cart.
+- Check out securely.
+- Get your food delivered right to your door.
+
+---
+
+Enjoy discovering food that matches your vibe! 🌟
