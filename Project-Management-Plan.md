@@ -51,41 +51,37 @@ Develop an app where users can swipe left or right on nearby restaurants to disc
 
 ---
 
-## 4. Data Model Design
+<html>
+<body>
+<!--StartFragment--><h2 data-start="105" data-end="128">4. Data Model Design</h2>
+<h3 data-start="130" data-end="142"><strong data-start="134" data-end="142">User</strong></h3>
+<div class="_tableContainer_1rjym_1"><div tabindex="-1" class="group _tableWrapper_1rjym_13 flex w-fit flex-col-reverse">
+Field | Type | Description
+-- | -- | --
+user_id | UUID | Primary key (from auth.users.id)
+name | String | Pulled from Google Auth display_name
+email | String | Pulled from Google Auth email
+preferences | JSON | Cuisine, price, and tag preferences from swipes
+liked_restaurants | [UUID] | Array of restaurant_id values the user liked
+orders | [UUID] | References order history (future extension)
 
-### **User**
-| Field | Type | Description |
-|-------|------|-------------|
-| user_id | UUID | Unique identifier |
-| name | String | Pulled from Google profile |
-| email | String | From Google Auth |
-| preferences | JSON | Cuisine, price, and tag preferences from swipes |
-| liked_restaurants | [restaurant_id] | Restaurants the user swiped right on |
-| orders | [Order] | Linked order history |
-
-### **Restaurant**
-| Field | Type | Description |
-|--------|------|-------------|
-| restaurant_id | UUID | Unique identifier |
-| name | String | Restaurant name |
-| banner_image | URL | Restaurant image |
-| bio | String | Short description |
-| address | String | Restaurant location |
-| distance | Number | Distance from user |
-| cuisine_tags | [String] | e.g. “Italian”, “Asian”, “Fast Food” |
-| price_level | Number | 1–5 |
-| dishes | [Dish] | Menu items |
-
-### **Dish**
-| Field | Type | Description |
-|--------|------|-------------|
-| dish_id | UUID | Unique identifier |
-| name | String | Dish name |
-| price | Float | Dish price |
-| description | String | Description of the dish |
-| image | URL | Dish image URL |
-
----
+</div></div>
+<hr data-start="1862" data-end="1865">
+<h3 data-start="1867" data-end="1888"><strong data-start="1871" data-end="1888">Relationships</strong></h3>
+<ul data-start="1889" data-end="2130">
+<li data-start="1889" data-end="1936">
+<p data-start="1891" data-end="1936"><strong data-start="1891" data-end="1911">User → Cart_Item</strong>: One-to-many (<code data-start="1926" data-end="1935">user_id</code>)</p>
+</li>
+<li data-start="1937" data-end="1996">
+<p data-start="1939" data-end="1996"><strong data-start="1939" data-end="1965">Restaurant → Menu_Item</strong>: One-to-many (<code data-start="1980" data-end="1995">restaurant_id</code>)</p>
+</li>
+<li data-start="1997" data-end="2054">
+<p data-start="1999" data-end="2054"><strong data-start="1999" data-end="2024">Menu_Item → Cart_Item</strong>: One-to-many (<code data-start="2039" data-end="2053">menu_item_id</code>)</p>
+</li>
+<li data-start="2055" data-end="2130">
+<p data-start="2057" data-end="2130"><strong data-start="2057" data-end="2086">User → Restaurant (likes)</strong>: Many-to-many via <code data-start="2105" data-end="2124">liked_restaurants</code> array</p></li></ul><!--EndFragment-->
+</body>
+</html>
 
 ## 5. Development Phases & Timeline (1 Week Plan)
 
