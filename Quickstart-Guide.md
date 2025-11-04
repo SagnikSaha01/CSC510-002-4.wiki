@@ -8,6 +8,8 @@ Backend:
 
 SUPABASE_URL=https://xoworgfijegojldelcjv.supabase.co
 SUPABASE_KEY=sb_publishable_spawqJpYwnOS48MJVyvYpQ_QOgEHQgf
+
+
 2)run this only first time setting up: python -m venv venv 
 
 3)run: .\venv\Scripts\activate
