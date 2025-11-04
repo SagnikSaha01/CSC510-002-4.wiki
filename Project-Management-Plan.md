@@ -48,31 +48,30 @@ Develop an app where users can swipe left or right on nearby restaurants to disc
 **Hosting / Deployment:**  
 - Must support quick deployment for demo (cloud-based or local container setup)  
 - Should allow easy updates and integration with frontend  
-
 ## 4. Data Model Design
 
-### User
+### User (auth.users)
+
+> **Note:** User authentication is managed by Supabase Auth. The backend does not directly query or manipulate this table. User information is handled through Supabase authentication flows.
 
 | Field | Type | Description |
 |-------|------|-------------|
-| user_id | UUID | Primary key (from auth.users.id) |
-| name | String | Pulled from Google Auth display_name |
-| email | String | Pulled from Google Auth email |
-| preferences | JSON | Cuisine, price, and tag preferences from swipes |
-| liked_restaurants | [UUID] | Array of restaurant_id values the user liked |
-| orders | [UUID] | References order history (future extension) |
+| id | UUID | Primary key (Supabase Auth managed) |
+| email | String | User's email address |
+| display_name | String | User's display name (from Google Auth) |
+| provider | String | Authentication provider (e.g., "Google") |
+| created_at | Timestamptz | Account creation timestamp |
+| last_sign_in_at | Timestamptz | Last sign-in timestamp |
 
 ### Restaurant
 
 | Field | Type | Description |
 |-------|------|-------------|
 | id | UUID | Primary key |
-| name | String | Restaurant name |
-| address | String | Restaurant location |
-| banner_image_url | URL | Restaurant banner image |
-| bio | String | Short description of the restaurant |
-| cuisine_tags | [String] | e.g., "Italian", "Asian", "Fast Food" |
-| price_level | Integer | 1–5 scale for pricing |
+| name | Text | Restaurant name (required) |
+| address | Text | Restaurant location |
+| banner_image_url | Text | URL to restaurant banner image |
+| created_at | Timestamptz | Record creation timestamp |
 
 ### Menu_Item
 
@@ -80,11 +79,12 @@ Develop an app where users can swipe left or right on nearby restaurants to disc
 |-------|------|-------------|
 | id | UUID | Primary key |
 | restaurant_id | UUID | Foreign key → restaurants.id |
-| name | String | Name of the dish |
-| description | String | Description of the dish |
-| category | String | e.g., "Appetizer", "Main", "Dessert" |
+| name | Text | Name of the dish |
+| description | Text | Description of the dish |
+| category | Text | Dish category (e.g., "Appetizer", "Main", "Dessert") |
 | price | Numeric | Dish price |
-| image_url | URL | Image of the dish |
+| image_url | Text | URL to dish image |
+| created_at | Timestamptz | Record creation timestamp |
 
 ### Cart_Item
 
@@ -93,19 +93,20 @@ Develop an app where users can swipe left or right on nearby restaurants to disc
 | id | UUID | Primary key |
 | user_id | UUID | Foreign key → auth.users.id |
 | menu_item_id | UUID | Foreign key → menu_items.id |
-| quantity | Integer | Quantity of the menu item in cart |
+| quantity | Int4 | Quantity of the menu item in cart |
 
 ### Relationships
 
-- **User → Cart_Item**: One-to-many (user_id)
-- **Restaurant → Menu_Item**: One-to-many (restaurant_id)
-- **Menu_Item → Cart_Item**: One-to-many (menu_item_id)
-- **User → Restaurant (likes)**: Many-to-many via liked_restaurants array
+- **auth.users → cart_items**: One-to-many (user_id)
+- **restaurants → menu_items**: One-to-many (restaurant_id)
+- **menu_items → cart_items**: One-to-many (menu_item_id)
 
 ---
-### API Endpoints
 
-## Restaurant Endpoints
+## API Endpoints
+
+### Restaurant Endpoints
+
 ---
 
 ### **GET `/api/restaurants`**
@@ -116,7 +117,6 @@ Get all restaurants from the database.
 *None*
 
 **Response:**
-
 ```json
 [
   {
@@ -124,40 +124,34 @@ Get all restaurants from the database.
     "name": "string",
     "address": "string",
     "banner_image_url": "string",
-    "bio": "string",
-    "cuisine_tags": ["string"],
-    "price_level": number
+    "created_at": "timestamp"
   }
 ]
-```
+Status Codes:
 
-**Status Codes:**
+200 — Success
 
-* `200` — Success
-* `404` — No restaurants found
-* `500` — Server error
+404 — No restaurants found
 
----
+500 — Server error
 
-### **GET `/api/restaurant/:restaurant_id`**
-
+GET /api/restaurant/:restaurant_id
 Get a single restaurant with its menu items.
 
-**Path Parameters:**
+Path Parameters:
 
-* `restaurant_id` *(UUID, required)* — The restaurant’s unique identifier
+restaurant_id (UUID, required) — The restaurant's unique identifier
 
-**Response:**
+Response:
 
-```json
+json
+Copy code
 {
   "id": "uuid",
   "name": "string",
   "address": "string",
   "banner_image_url": "string",
-  "bio": "string",
-  "cuisine_tags": ["string"],
-  "price_level": number,
+  "created_at": "timestamp",
   "menu_items": [
     {
       "id": "uuid",
@@ -166,27 +160,26 @@ Get a single restaurant with its menu items.
       "description": "string",
       "category": "string",
       "price": number,
-      "image_url": "string"
+      "image_url": "string",
+      "created_at": "timestamp"
     }
   ]
 }
-```
+Status Codes:
 
-**Status Codes:**
+200 — Success
 
-* `200` — Success
-* `404` — Restaurant not found
-* `500` — Server error
+404 — Restaurant not found
 
----
+500 — Server error
 
-### **POST `/api/restaurants`**
-
+POST /api/restaurants
 Create a new restaurant with optional menu items.
 
-**Request Body:**
+Request Body:
 
-```json
+json
+Copy code
 {
   "name": "string (required)",
   "address": "string",
@@ -201,51 +194,47 @@ Create a new restaurant with optional menu items.
     }
   ]
 }
-```
+Response:
 
-**Response:**
-
-```json
+json
+Copy code
 {
   "id": "uuid",
   "name": "string",
   "address": "string",
   "banner_image_url": "string",
+  "created_at": "timestamp",
   "menu_items": [...]
 }
-```
+Status Codes:
 
-**Status Codes:**
+201 — Created
 
-* `201` — Created
-* `400` — Bad Request (missing required fields)
-* `500` — Server error
+400 — Bad Request (missing required fields)
 
-**Notes:**
+500 — Server error
 
-* Includes automatic rollback logic if menu items fail to save after restaurant creation.
+Notes:
 
----
+Includes automatic rollback logic if menu items fail to save after restaurant creation.
 
-## AI Service Endpoints
+The created_at timestamp is automatically set by Supabase.
 
----
+AI Service Endpoints
+POST /api/recommendations
+Get AI-powered restaurant or dish recommendations based on a user's mood.
 
-### **POST `/api/recommendations`**
+Request Body:
 
-Get AI-powered restaurant or dish recommendations based on a user’s mood.
-
-**Request Body:**
-
-```json
+json
+Copy code
 {
   "mood": "string (required)"
 }
-```
+Response:
 
-**Response:**
-
-```json
+json
+Copy code
 {
   "recommendations": [
     {
@@ -260,75 +249,74 @@ Get AI-powered restaurant or dish recommendations based on a user’s mood.
     }
   ]
 }
-```
+Status Codes:
 
-**Status Codes:**
+200 — Success
 
-* `200` — Success
-* `400` — Bad Request (missing mood)
-* `404` — No restaurants available
-* `500` — Server error
+400 — Bad Request (missing mood)
 
-**Notes:**
+404 — No restaurants available
 
-* Uses **OpenAI GPT-4o-mini** model to analyze mood.
-* Returns **8–10 personalized dish recommendations**.
-* AI considers comfort foods, healthy options, and adventurous choices.
+500 — Server error
 
----
+Notes:
 
-## Cart Endpoints
+Uses OpenAI GPT-4o-mini model to analyze mood.
 
----
+Returns 8–10 personalized dish recommendations.
 
-### **POST `/api/cart`**
+AI considers comfort foods, healthy options, and adventurous choices.
 
+Temperature: 0.7, Max tokens: 2000
+
+Cart Endpoints
+POST /api/cart
 Add an item to the cart or update quantity if it already exists (upsert operation).
 
-**Request Body:**
+Request Body:
 
-```json
+json
+Copy code
 {
   "user_id": "uuid (required)",
   "menu_item_id": "uuid (required)",
   "quantity": number (default: 1)
 }
-```
+Response:
 
-**Response:**
-
-```json
+json
+Copy code
 {
   "id": "uuid",
   "user_id": "uuid",
   "menu_item_id": "uuid",
   "quantity": number
 }
-```
+Status Codes:
 
-**Status Codes:**
+201 — Created or Updated
 
-* `201` — Created or Updated
-* `400` — Bad Request (missing required fields)
-* `500` — Server error
+400 — Bad Request (missing required fields)
 
-**Notes:**
+500 — Server error
 
-* If `quantity < 1`, the item is automatically removed from the cart.
+Notes:
 
----
+If quantity < 1, the item is automatically removed from the cart.
 
-### **GET `/api/cart`**
+Uses upsert with conflict resolution on (user_id, menu_item_id).
 
-Get all items in a user’s cart with detailed menu item information.
+GET /api/cart
+Get all items in a user's cart with detailed menu item information.
 
-**Query Parameters:**
+Query Parameters:
 
-* `user_id` *(UUID, required)* — The user’s unique identifier
+user_id (UUID, required) — The user's unique identifier
 
-**Response:**
+Response:
 
-```json
+json
+Copy code
 [
   {
     "id": "uuid",
@@ -342,39 +330,38 @@ Get all items in a user’s cart with detailed menu item information.
     }
   }
 ]
-```
+Status Codes:
 
-**Status Codes:**
+200 — Success
 
-* `200` — Success
-* `400` — Missing `user_id` parameter
-* `500` — Server error
+400 — Missing user_id parameter
 
----
+500 — Server error
 
-### **DELETE `/api/cart/items/:menu_item_id`**
+DELETE /api/cart/items/:menu_item_id
+Remove a specific item from a user's cart.
 
-Remove a specific item from a user’s cart.
+Path Parameters:
 
-**Path Parameters:**
+menu_item_id (UUID, required) — The menu item to remove
 
-* `menu_item_id` *(UUID, required)* — The menu item to remove
+Query Parameters:
 
-**Query Parameters:**
+user_id (UUID, required) — The user's unique identifier
 
-* `user_id` *(UUID, required)* — The user’s unique identifier
+Response:
+Empty (No Content)
 
-**Response:**
-*Empty (No Content)*
+Status Codes:
 
-**Status Codes:**
+204 — Success (No Content)
 
-* `204` — Success (No Content)
-* `400` — Missing `user_id` parameter
-* `404` — Item not found in cart
-* `500` — Server error
+400 — Missing user_id parameter
 
----
+404 — Item not found in cart
+
+500 — Server error
+
 
 ## 5. Development Phases & Timeline (1 Week Plan)
 
