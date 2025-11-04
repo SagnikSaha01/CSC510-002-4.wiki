@@ -1,23 +1,86 @@
-Frontend
-1) run: npm install --legacy-peer-deps
-2) run: npm run dev
+Developer Quick Start Guide
 
-Backend:
-1) make .env file
-- paste this info:
+Welcome! This guide will walk you through setting up the project on your local machine.
 
-SUPABASE_URL=https://xoworgfijegojldelcjv.supabase.co
+1. Frontend Setup
+
+This will install all the necessary frontend dependencies and start the development server.
+
+Install Dependencies:
+
+This command installs all the Node.js packages required for the frontend.
+
+The --legacy-peer-deps flag is used to bypass potential peer dependency conflicts.
+
+npm install --legacy-peer-deps
+
+
+Run the Development Server:
+
+This starts the frontend application in development mode, usually on http://localhost:3000.
+
+npm run dev
+
+
+2. Backend Setup
+
+This will set up the Python backend, including its virtual environment and dependencies.
+
+Create Environment File:
+
+Create a file named .env in the Backend directory.
+
+Paste the following lines into the file. These are your environment variables for connecting to Supabase.
+
+SUPABASE_URL=[https://xoworgfijegojldelcjv.supabase.co](https://xoworgfijegojldelcjv.supabase.co)
 SUPABASE_KEY=sb_publishable_spawqJpYwnOS48MJVyvYpQ_QOgEHQgf
 
 
-2)run this only first time setting up: python -m venv venv 
+Create Virtual Environment (One-Time Setup):
 
-3)run: .\venv\Scripts\activate
+This command creates a self-contained Python virtual environment named venv. You only need to do this once.
 
-4)run: pip install -r requirements.txt
+python -m venv venv
 
-5)run: python run.py <-- this starts backend
 
-Tests:
+Activate the Virtual Environment:
 
-type: pytest
+You must run this command every time you open a new terminal to work on the backend. It activates the virtual environment.
+
+On Windows (Command Prompt / PowerShell):
+
+.\venv\Scripts\activate
+
+
+On macOS / Linux (Bash):
+
+source venv/bin/activate
+
+
+Install Python Dependencies:
+
+With your virtual environment active, this command installs all the required Python packages from the requirements.txt file.
+
+pip install -r requirements.txt
+
+
+Run the Backend Server:
+
+This command starts the backend (API) server.
+
+python run.py
+
+
+3. Running Tests
+
+This project uses pytest for backend testing.
+
+Activate Backend Environment:
+
+Ensure your backend virtual environment is active (see step 2.3).
+
+Run Tests:
+
+This command will discover and run all the automated tests.
+
+pytest
