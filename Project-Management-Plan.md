@@ -103,18 +103,16 @@ Develop an app where users can swipe left or right on nearby restaurants to disc
 - **User → Restaurant (likes)**: Many-to-many via liked_restaurants array
 
 ---
+### API Endpoints
+GET /api/restaurants
 
-## API Endpoints
+Get all restaurants from the database.
 
-### Restaurant Endpoints
+Query Parameters:
+None
 
-#### `GET /api/restaurants`
-Get all restaurants from the database
+Response:
 
-**Query Parameters:** None
-
-**Response:**
-```json
 [
   {
     "id": "uuid",
@@ -126,14 +124,26 @@ Get all restaurants from the database
     "price_level": number
   }
 ]
+
+
 Status Codes:
-200 Success
-404 No restaurants found
-500 Server Error
+
+200 — Success
+
+404 — No restaurants found
+
+500 — Server error
+
 GET /api/restaurant/:restaurant_id
-Get a single restaurant with its menu items Path Parameters:
-restaurant_id (UUID) - The restaurant's unique identifier
+
+Get a single restaurant with its menu items.
+
+Path Parameters:
+
+restaurant_id (UUID, required) — The restaurant’s unique identifier
+
 Response:
+
 {
   "id": "uuid",
   "name": "string",
@@ -154,12 +164,22 @@ Response:
     }
   ]
 }
+
+
 Status Codes:
-200 Success
-404 Restaurant not found
-500 Server Error
+
+200 — Success
+
+404 — Restaurant not found
+
+500 — Server error
+
 POST /api/restaurants
-Create a new restaurant with optional menu items Request Body:
+
+Create a new restaurant with optional menu items.
+
+Request Body:
+
 {
   "name": "string (required)",
   "address": "string",
@@ -174,7 +194,10 @@ Create a new restaurant with optional menu items Request Body:
     }
   ]
 }
+
+
 Response:
+
 {
   "id": "uuid",
   "name": "string",
@@ -182,18 +205,34 @@ Response:
   "banner_image_url": "string",
   "menu_items": [...]
 }
+
+
 Status Codes:
-201 Created
-400 Bad Request (missing required fields)
-500 Server Error
-Notes: Includes automatic rollback logic if menu items fail to save after restaurant creation
-AI Service Endpoints
+
+201 — Created
+
+400 — Bad Request (missing required fields)
+
+500 — Server error
+
+Notes:
+
+Includes automatic rollback logic if menu items fail to save after restaurant creation.
+
+🤖 AI Service Endpoints
 POST /api/recommendations
-Get AI-powered restaurant/dish recommendations based on user's mood Request Body:
+
+Get AI-powered restaurant or dish recommendations based on a user’s mood.
+
+Request Body:
+
 {
   "mood": "string (required)"
 }
+
+
 Response:
+
 {
   "recommendations": [
     {
@@ -208,39 +247,72 @@ Response:
     }
   ]
 }
+
+
 Status Codes:
-200 Success
-400 Bad Request (missing mood)
-404 No restaurants available in database
-500 Server Error
+
+200 — Success
+
+400 — Bad Request (missing mood)
+
+404 — No restaurants available
+
+500 — Server error
+
 Notes:
-Uses OpenAI GPT-4o-mini model to analyze mood
-Returns 8-10 personalized dish recommendations
+
+Uses OpenAI GPT-4o-mini model to analyze mood.
+
+Returns 8–10 personalized dish recommendations.
+
 AI considers comfort foods, healthy options, adventurous choices, etc.
-Cart Endpoints
+
+🛒 Cart Endpoints
 POST /api/cart
-Add item to cart or update quantity if already exists (upsert operation) Request Body:
+
+Add an item to the cart or update quantity if it already exists (upsert operation).
+
+Request Body:
+
 {
   "user_id": "uuid (required)",
   "menu_item_id": "uuid (required)",
   "quantity": number (default: 1)
 }
+
+
 Response:
+
 {
   "id": "uuid",
   "user_id": "uuid",
   "menu_item_id": "uuid",
   "quantity": number
 }
+
+
 Status Codes:
-201 Created or Updated
-400 Bad Request (missing required fields)
-500 Server Error
-Notes: If quantity < 1, the item is automatically removed from cart
+
+201 — Created or Updated
+
+400 — Bad Request (missing required fields)
+
+500 — Server error
+
+Notes:
+
+If quantity < 1, the item is automatically removed from the cart.
+
 GET /api/cart
-Get all items in a user's cart with menu item details Query Parameters:
-user_id (UUID, required) - The user's unique identifier
+
+Get all items in a user’s cart with detailed menu item information.
+
+Query Parameters:
+
+user_id (UUID, required) — The user’s unique identifier
+
 Response:
+
 [
   {
     "id": "uuid",
@@ -254,20 +326,40 @@ Response:
     }
   }
 ]
+
+
 Status Codes:
-200 Success
-400 Missing user_id parameter
-500 Server Error
+
+200 — Success
+
+400 — Missing user_id parameter
+
+500 — Server error
+
 DELETE /api/cart/items/:menu_item_id
-Remove a specific item from user's cart Path Parameters:
-menu_item_id (UUID) - The menu item to remove
+
+Remove a specific item from a user’s cart.
+
+Path Parameters:
+
+menu_item_id (UUID, required) — The menu item to remove
+
 Query Parameters:
-user_id (UUID, required) - The user's unique identifier
-Response: Empty (No Content) Status Codes:
-204 Success (No Content)
-400 Missing user_id parameter
-404 Item not found in cart
-500 Server Error
+
+user_id (UUID, required) — The user’s unique identifier
+
+Response:
+Empty (No Content)
+
+Status Codes:
+
+204 — Success (No Content)
+
+400 — Missing user_id parameter
+
+404 — Item not found in cart
+
+500 — Server error
 
 
 ## 5. Development Phases & Timeline (1 Week Plan)
