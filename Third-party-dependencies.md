@@ -1,3 +1,10 @@
+
+# Third-Party Dependencies
+
+This file lists all third-party dependencies used in the project, along with their versions.
+
+---
+
 ### Backend Dependencies
 
 | Package | Version |
@@ -65,11 +72,6 @@
 | Werkzeug | 3.1.3 |
 | yarl | 1.22.0 |
 
-# Third-Party Dependencies
-
-This file lists all third-party dependencies used in the project, along with their versions.
-
----
 
 ## Backend Dependencies (Python)
 
