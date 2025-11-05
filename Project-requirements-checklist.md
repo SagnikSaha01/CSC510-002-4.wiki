@@ -5,7 +5,7 @@
 - [ ] Number of commits is sufficient
 - [ ] Commits are made by multiple different team members
 - [ ] There are many meaningful issue reports
-- [ ] Issues are being actively closed
+- [x] Issues are being actively closed
 - [ ] Issues are discussed before closing (include summary in issue)
 
 ### Documentation
