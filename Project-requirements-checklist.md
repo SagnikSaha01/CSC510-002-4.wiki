@@ -10,9 +10,9 @@
 
 ### Documentation
 - [x] Documentation is generated and formatted cleanly (not messy)
-- [ ] **Docs: What** — Each class/function has clear, descriptive documentation
-- [ ] **Docs: How** — Mini-tutorials showing how to perform common tasks (X, Y, Z)
-- [ ] **Docs: Why** — Documentation explains motivation/purpose/story of the project
+- [x] **Docs: What** — Each class/function has clear, descriptive documentation
+- [x] **Docs: How** — Mini-tutorials showing how to perform common tasks (X, Y, Z)
+- [x] **Docs: Why** — Documentation explains motivation/purpose/story of the project
 - [ ] Short animated/recorded video explaining why the project matters
 
 ### Testing & Quality
@@ -27,7 +27,7 @@
 
 ### Repository Meta Files
 - [x] `.gitignore` exists and correctly excludes unnecessary files
-- [ ] `INSTALL.md` explains how to build/run the project
+- [x] `INSTALL.md` explains how to build/run the project
 - [x] `LICENSE.md` exists
 - [x] `CODE_OF_CONDUCT.md` exists
 - [ ] `CONTRIBUTING.md` exists
