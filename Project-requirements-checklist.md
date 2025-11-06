@@ -1,40 +1,45 @@
 ## ✅ Project Requirements Checklist
 
-|Notes|Evidence|Score|
-|-----|---------|--|
-|Workload is spread over the whole team (one team member is often Xtimes more productive than the others... --| |
-but nevertheless, here is a track record that everyone is contributing a lot)|evidence in GH| |
-|Number of commits|in GH| |
-|Number of commits: by different people|in GH| |
-|Issues reports: there are **many**| |
-|Issues are being closed|evidence in GH| |
-|Docs: doco generated, format not ugly |in GH| |
-|Docs: what: point descriptions of each class/function (in isolation)| | |
-|Docs: how: for common use cases X,Y,Z mini-tutorials showing worked examples on how to do X,Y,Z|doc page entries| | |
-|Docs: why: docs tell a story, motivate the whole thing, deliver a punchline that makes you want to rush out and use the thing| |
-|Docs: short video, animated, hosted on your repo. That convinces people why they want to work on your code.| |
-|Use of version control tools| |
-|Test cases exist|dozens of tests and those test cases are more than 30% of the code base| |
-|Test cases are routinely executed|E.g. travis-com.com or github actions or something| |
-|Issues are discussed before they are closed|even if you discuss in slack, need a sumamry statement here| |
-|Chat channel: exists|Link or screenshots| |
-|Test cases: a large proportion of the issues related to handling failing cases.|If a test case fails, open an issue and fix it| |
-|Evidence that the whole team is using the same tools: everyone can get to all tools and files| |
-|Evidence that the whole team is using the same tools (e.g. config files in the repo, updated by lots of different people)| |
-|Evidence that the whole team is using the same tools (e.g. tutor can ask anyone to share screen, they demonstrate the system running on their computer)| |
-|Evidence that the members of the team are working across multiple places in the code base| |
-|Short release cycles | (hard to see in short projects) project members are committing often enough so that everyone can get your work| |
-|The file .gitignore lists what files should not be saved to the repo. See [examples](https://github.com/github/gitignore)|in GH| |
-|The file INSTALL.md lists how to install the code|in GH| |
-|The file LICENSE.md lists rules of usage for this repo|in GH| |
-|The file CODE-OF-CONDUCT.md lists rules of behavior for this repo; e.g. see [example](https://github.com/probot/template/blob/master/CODE_OF_CONDUCT.md)|in GH| |
-|The file CONTRIBUTING.md lists coding standards and lots of tips on how to extend the system without screwing things up; e.g. see [example](https://github.com/probot/template/blob/master/CONTRIBUTING.md)|in GH| |
-|The file README.md contains all the following|in GH| |
-|Video|2min video of new functionality, showing a significant delta from prior.| |
-|DOI badge: exists. To get a Digitial Object Indentifier, regiser the project at [Zenodo](https://docs.github.com/en/repositories/archiving-a-github-repository/referencing-and-citing-content). DOI badges look like this: ![Zenodo doi badge](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.1234567-blue.svg) |in GH|  |
-|Badges showing your style checkers |config files in GH showing your config, badges in README| |
-|Badges showing your code formatters. |config files in GH showing your this formatter's  config, badges in README||
-|Badges showing your syntax checkers. |config files iin  GH showing this checker's config, badges in README  ||
-|Badges showing your code coverage tools|config files in GH, badges in README| |
-|Badges showing any other Other automated analysis tools|config files in GH, badges in README||
-| ||
+### Team & Collaboration
+- [x] Workload is reasonably spread across the team
+- [x] Number of commits is sufficient
+- [x] Commits are made by multiple different team members
+- [x] There are many meaningful issue reports
+- [x] Issues are being actively closed
+- [x] Issues are discussed before closing (include summary in issue)
+
+### Documentation
+- [x] Documentation is generated and formatted cleanly (not messy)
+- [x] **Docs: What** — Each class/function has clear, descriptive documentation
+- [x] **Docs: How** — Mini-tutorials showing how to perform common tasks (X, Y, Z)
+- [x] **Docs: Why** — Documentation explains motivation/purpose/story of the project
+- [x] Short animated/recorded video explaining why the project matters
+
+### Testing & Quality
+- [x] Test suite exists (dozens of tests, ~30%+ of codebase)
+- [x] Tests run automatically using CI (GitHub Actions, Travis, etc.)
+- [x] When tests fail, issues are created, discussed, and fixed
+- [x] All team members can access and use all tools & project resources
+- [x] Config files show shared tooling, edited by multiple members
+- [x] Anyone on the team can screen-share and run the system locally
+- [x] Team members contribute across multiple parts of the codebase
+- [x] Frequent commits and short release cycles (active iteration)
+
+### Repository Meta Files
+- [x] `.gitignore` exists and correctly excludes unnecessary files
+- [x] `INSTALL.md` explains how to build/run the project
+- [x] `LICENSE.md` exists
+- [x] `CODE_OF_CONDUCT.md` exists
+- [x] `CONTRIBUTING.md` exists
+- [x] `README.md` is complete, clear, and polished
+
+### Showcase
+- [x] 2-minute demo video showing significant new functionality
+
+### Badges (placed in README)
+- [x] DOI badge from Zenodo
+- [x] Code style checker badge
+- [x] Code formatter badge
+- [x] Syntax checker badge
+- [x] Code coverage badge
+- [x] Additional automated analysis tool badges (if applicable)
