@@ -104,3 +104,11 @@ From the frontend project directory:
 ```bash
 pnpm install
 ```
+
+### Run Frontend Tests
+
+To execute all Jest tests, run:
+
+```bash
+pnpm test
+```
