@@ -13,7 +13,7 @@
 - [x] **Docs: What** — Each class/function has clear, descriptive documentation
 - [x] **Docs: How** — Mini-tutorials showing how to perform common tasks (X, Y, Z)
 - [x] **Docs: Why** — Documentation explains motivation/purpose/story of the project
-- [ ] Short animated/recorded video explaining why the project matters
+- [x] Short animated/recorded video explaining why the project matters
 
 ### Testing & Quality
 - [x] Test suite exists (dozens of tests, ~30%+ of codebase)
@@ -31,10 +31,10 @@
 - [x] `LICENSE.md` exists
 - [x] `CODE_OF_CONDUCT.md` exists
 - [x] `CONTRIBUTING.md` exists
-- [ ] `README.md` is complete, clear, and polished
+- [x] `README.md` is complete, clear, and polished
 
 ### Showcase
-- [ ] 2-minute demo video showing significant new functionality
+- [x] 2-minute demo video showing significant new functionality
 
 ### Badges (placed in README)
 - [x] DOI badge from Zenodo
