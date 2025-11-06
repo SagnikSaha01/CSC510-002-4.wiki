@@ -30,7 +30,7 @@
 - [x] `INSTALL.md` explains how to build/run the project
 - [x] `LICENSE.md` exists
 - [x] `CODE_OF_CONDUCT.md` exists
-- [ ] `CONTRIBUTING.md` exists
+- [x] `CONTRIBUTING.md` exists
 - [ ] `README.md` is complete, clear, and polished
 
 ### Showcase
