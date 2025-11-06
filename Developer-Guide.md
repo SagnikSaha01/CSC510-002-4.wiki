@@ -97,7 +97,15 @@ pytest
 
 The frontend uses **Jest** for unit and component testing.
 
-#### Install Dependencies (if not already done)
+### Install pnpm
+
+From the frontend project directory
+
+```bash
+npm install -g pnpm
+```
+
+#### Install Dependencies
 
 From the frontend project directory:
 
